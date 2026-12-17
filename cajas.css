@@ -111,3 +111,8 @@
 .service:nth-child(3n+1) .carton b:before{display:none}
 .service .carton .sticker{font-size:7cqw}
 @media(max-width:740px){.service .mini.pile{--u:40px;width:46px;height:46px}}
+.luz{pointer-events:none;position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .38s ease-out;background:radial-gradient(circle at var(--lx,50%) var(--ly,40%),#fffce4c9 0%,#ffe08380 20%,#ffb53642 46%,transparent 80%);box-shadow:inset 0 0 12px #fff5b5bb,0 0 6px #fff7b7,0 0 17px 4px #ffc04eaa,0 0 36px 6px #ffac3244}
+.encendida>.luz{opacity:1;transition-duration:.14s}
+.face .luz{backface-visibility:hidden;box-shadow:inset 0 0 5cqw #ffe2a37d,0 0 3cqw #ffd67b99}
+.service .carton .luz{box-shadow:inset 0 0 5px #fff4bb,0 0 9px 3px #ffd46dc9,0 0 20px #ffae3255}
+@media(prefers-reduced-motion:reduce){.luz{transition:none}}
