@@ -47,12 +47,25 @@
 @media(max-width:820px){.marks{grid-template-columns:repeat(2,1fr)}.marks a{height:88px}.marks img{max-width:190px}.cel b{font-size:clamp(15px,4vw,22px)}.marks .cel img{width:36px}.parcel{max-width:370px}.more{justify-content:center}}
 @media(max-width:380px){header{flex-wrap:wrap;gap:12px}nav a:nth-child(2){display:block}nav{width:100%;justify-content:space-between}.marks .cel img{width:29px}}
 @media(prefers-reduced-motion:reduce){.parcel{cursor:default}.turn{display:none}.photo:hover img{transform:none}}
+</style><style>
+.desktop-title{font-weight:inherit}.mobile-title,.mobile-copy{display:none}
+@media(max-width:740px){
+.hero{padding:8px 0 36px;text-align:center}
+.hero>div:first-child{display:contents}
+.hero .tag,.hero h1 .desktop-title,.hero .intro{display:none}
+.hero .parcel{grid-row:1;width:min(100%,39svh);min-width:250px;max-width:355px}
+.hero h1{grid-row:2;font-size:clamp(29px,8.2vw,43px);line-height:1.04;letter-spacing:-.05em;margin:28px auto 14px;max-width:18ch;text-wrap:balance}
+.hero h1 .mobile-title{display:block;color:inherit;font:inherit;letter-spacing:inherit}
+.mobile-title em{color:#e7c7a7;font:italic 1.04em Georgia}
+.mobile-copy{display:block;max-width:41ch;margin:auto;text-wrap:balance;font-size:clamp(16px,4vw,19px);line-height:1.38}
+.hero .jump{margin-top:20px}
+}
 </style></head>
 <body id="inicio"><main>
 <div class="blue"><div class="wrap">
 <header><a class="word" href="#inicio">CAJA Studio</a><nav aria-label="Principal"><a href="#proyectos">Proyectos</a><a href="#estudio">Servicios</a><a href="#contacto">Contacto</a></nav></header>
-<div class="hero"><div><p class="tag">Cosquín · Córdoba · Argentina</p><h1><span>Somos</span>CAJA Studio</h1>
-<p class="intro">Creamos marcas, grabamos contenido y diseñamos páginas web desde el Valle de Punilla.</p><a class="jump" href="#proyectos">Ver proyectos <b>↓</b></a><a class="jump wa" href="https://wa.me/5491153770773" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+<div class="hero"><div><p class="tag">Cosquín · Córdoba · Argentina</p><h1><b class="desktop-title"><span>Somos</span>CAJA Studio</b><span class="mobile-title">Somos un <em>estudio</em> de diseño y comunicación digital.</span></h1>
+<p class="intro">Creamos marcas, grabamos contenido y diseñamos páginas web desde el Valle de Punilla.</p><p class="mobile-copy">Creamos marcas, diseñamos experiencias UX/UI y desarrollamos sitios web con dominio propio. Producimos contenido, gestionamos redes y armamos campañas en Google Ads.</p><div class="actions"><a class="jump" href="#proyectos">Ver proyectos <b>↓</b></a><a class="jump wa" href="https://wa.me/5491153770773" target="_blank" rel="noopener">WhatsApp ↗</a></div></div>
 <button class="parcel" type="button" aria-label="Girar la caja de CAJA Studio">
 <span class="box" aria-hidden="true"><span class="face">CAJA<br>STUDIO<small>PROYECTOS</small></span><span class="face">↑↑<small>COSQUÍN · CBA</small></span><span class="face">UX/UI<small>DISEÑO WEB</small></span><span class="face">REC ●<small>CONTENIDO</small></span><span class="face"></span></span>
 <span class="turn">Girar la caja ↻</span></button>
