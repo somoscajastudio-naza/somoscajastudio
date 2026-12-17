@@ -26,10 +26,216 @@ header{position:relative;z-index:5;padding:14px 0}.menu{position:relative;margin
 .menu nav{position:absolute;top:54px;right:0;display:grid;width:min(84vw,310px);gap:0;padding:12px 22px;background:white;color:#23334e;border-radius:22px;box-shadow:0 14px 40px #17243933}
 .menu nav a{display:block;padding:14px 0;font-size:23px;letter-spacing:-.04em}.menu nav a+a{border-top:1px solid #41506b33}
 summary:focus-visible{outline:3px solid #cf8840;outline-offset:3px}
-</style><style>.menu summary:after{display:none}.parcel{transition:transform .55s}.opened .parcel{transform:translateY(12%) scale(.7)}.opened .tools{position:relative}.opened .face:nth-child(2){color:#192336;filter:brightness(.81);pointer-events:auto}.opened .face:nth-child(4){color:transparent;filter:brightness(.6);pointer-events:none}.opened .face.lid{transform:translate3d(0,0,-25.5cqw) rotateX(147deg)}</style></head>
+</style><style>.menu summary:after{display:none}.parcel{transition:transform .55s}.opened .parcel{transform:translateY(12%) scale(.7)}.opened .tools{position:relative}.opened .face:nth-child(2){color:#192336;filter:brightness(.81);pointer-events:auto}.opened .face:nth-child(4){color:transparent;filter:brightness(.6);pointer-events:none}.opened .face.lid{transform:translate3d(0,0,-25.5cqw) rotateX(147deg)}</style><style>#ln-inline-reels{max-width:520px;margin:0 auto;color:#fff}
+#ln-inline-reels .ln-ir-main{display:grid;grid-template-columns:minmax(0,384px) 48px;gap:14px;align-items:center;justify-content:center}#ln-inline-reels .ln-ir-stage{position:relative;isolation:isolate;aspect-ratio:9/16;background:#181815;border:3px solid #fbf6ef;border-radius:18px;overflow:hidden;min-width:0}
+#ln-inline-reels [hidden]{display:none!important}
+#ln-inline-reels .ln-ir-cover,#ln-inline-reels video{display:block;width:100%;height:100%;object-fit:contain;background:#181815}
+#ln-inline-reels .ln-ir-cover{position:absolute;inset:0;padding:0;border:0;cursor:pointer}
+#ln-inline-reels .ln-ir-cover img{width:100%;height:100%;object-fit:contain}
+#ln-inline-reels .ln-ir-cover span{position:absolute;inset:auto auto 18px 16px;display:flex;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;color:#fff;background:rgba(25,25,21,.88);font:600 .875rem var(--font-body)}
+#ln-inline-reels .ln-ir-controls{display:flex;flex-direction:column;align-items:center;gap:12px}
+#ln-inline-reels .ln-ir-controls button,#ln-inline-reels .ln-ir-bar button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.55);color:#fff;background:transparent;font:inherit;cursor:pointer}
+#ln-inline-reels .ln-ir-controls button{font-size:23px}
+#ln-inline-reels button:focus-visible,#ln-inline-reels input:focus-visible,#ln-inline-reels a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#ln-inline-reels .ln-ir-cover:focus-visible{outline-offset:-5px}
+#ln-inline-reels .ln-ir-bar{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:6px;padding:26px 8px 8px;background:linear-gradient(transparent,rgba(18,18,15,.88))}
+#ln-inline-reels .ln-ir-bar button{border:0;background:rgba(24,24,21,.76)}
+#ln-inline-reels svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ln-inline-reels .ln-ir-bar input{width:100%;margin:0;accent-color:#fff;cursor:pointer}
+#ln-inline-reels [data-ir-count]{font-size:.75rem;white-space:nowrap}
+#ln-inline-reels .ln-ir-error{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:20px;background:#252522}
+#ln-inline-reels .ln-ir-error button{justify-self:center;color:#fff;background:transparent;border:1px solid currentColor;border-radius:999px;padding:8px 14px;cursor:pointer}
+#experiencia{background:#41506b;color:white;border-radius:24px;padding:clamp(16px,3vw,48px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;margin:38px 0}
+#experiencia h2{font-size:clamp(30px,4vw,65px);margin:18px 0}
+#ln-inline-reels{width:100%;max-width:390px}#ln-inline-reels button{cursor:pointer}#ln-inline-reels .ln-ir-controls button{color:white;font-size:28px;line-height:1}#ln-inline-reels .ln-ir-featured-title{margin:12px 0}
+[data-ir-thumbnails]{display:flex;gap:10px;margin-top:24px}[data-ir-thumbnails] button{border:2px solid transparent;padding:2px;background:none;border-radius:13px;cursor:pointer}[data-ir-thumbnails] button[aria-current]{border-color:#efd1b5}[data-ir-thumbnails] img{display:block;width:clamp(45px,6vw,88px);border-radius:10px}
+@media(max-width:740px){#experiencia{grid-template-columns:1fr}#ln-inline-reels .ln-ir-main{gap:6px;grid-template-columns:minmax(0,1fr) 46px}}
+</style></head>
 <body id="inicio"><main><div class="blue"><div class="wrap"><header><a class="word" href="index.html#inicio">CAJA Studio</a><details class="menu"><summary aria-label="Menú principal"><i></i></summary><nav aria-label="Principal"><a href="index.html#proyectos">Proyectos</a><a href="index.html#estudio">Servicios</a><a href="index.html#contacto">Contacto</a></nav></details></header><script>
 const menu=document.querySelector('.menu');
 document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})
-</script><div class="casehero"><span class="tag">UX · Video · Desarrollo web</span><h1>Reels de Loro Negro</h1><p>Diseñamos un reproductor para recorrer 21 videos del taller, los módulos y los montajes sin salir de la web. Cada portada abre su propio reel.</p><a class="jump" href="#trabajo">Explorar el proceso</a></div></div></div><div class="wrap" id="trabajo"><section class="study"><h2>Un archivo de videos que se puede recorrer</h2><div><p>Los videos ya existían en las redes de Loro Negro. Queríamos que alguien que está mirando una vivienda pudiera ver el taller o un montaje sin perder el recorrido que había empezado en la web.</p></div></section><div class="demo"><p class="tag">El recorrido del reproductor</p><h2>Elegir, mirar y seguir explorando</h2><p>La portada anticipa el tema. Al tocarla, el video se reproduce en el mismo lugar. Al terminar, se puede pasar al siguiente sin volver a la galería.</p></div><section class="study"><h2>21 videos, 21 portadas</h2><div><p>Revisamos el material, asociamos cada portada con su video y publicamos una primera selección de 21 pares. Organizamos en el repositorio los archivos, los títulos y el orden de reproducción para poder sumar piezas sin rehacer la sección.</p></div></section><section class="study"><h2>Cómo se navega</h2><div><p>Diseñamos una entrada con tres portadas y un visor vertical con miniaturas. En la web original, el primer video comienza sin sonido al entrar en pantalla. Las flechas permiten cambiar de reel y al final de la serie se vuelve al primero.</p><p>Sumamos controles de sonido, avance y pantalla completa. También se puede compartir el reel o iniciar una consulta por WhatsApp desde el visor.</p></div></section><div class="outlinks"><a href="index.html#proyectos">Todos los proyectos</a></div><nav class="folio" aria-label="Más casos de CAJA"><a href="celeste.html">Celeste Álvarez Accesorios</a><a href="loro.html">Loro Negro</a><a href="nodo.html">NODO</a><a href="publicidad.html">Publicidad y tráfico</a><a href="gestion.html">Gestión de proyectos</a></nav></div></main><footer class="blue" id="contacto"><div class="wrap" style="padding-top:clamp(60px,8vw,140px)"><p class="tag">Contacto / CAJA Studio</p><h2>¿Qué tenés en mente?</h2><div class="phone"><a class="book" target="_blank" rel="noopener" href="https://wa.me/5491153770773?text=Hola%20CAJA%2C%20quiero%20agendar%20una%20cita."><svg aria-hidden="true" width="22" height="22" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Agendar una cita</a><a href="tel:+5491153770773">Llamar</a></div><a class="email" href="mailto:somoscajastudio@gmail.com">somoscajastudio@gmail.com</a><div class="bottom"><a href="https://www.instagram.com/nazarenoarg/" target="_blank" rel="noopener">Instagram · @nazarenoarg</a><span class="tag">Cosquín, Córdoba · Argentina</span><a href="#inicio">Volver arriba</a></div></div></footer>
+</script><div class="casehero"><span class="tag">UX · Video · Desarrollo web</span><h1>Reels de Loro Negro</h1><p>Diseñamos un reproductor para recorrer 21 videos del taller, los módulos y los montajes sin salir de la web. Cada portada abre su propio reel.</p><a class="jump" href="#trabajo">Explorar el proceso</a></div></div></div><div class="wrap" id="trabajo"><section class="study"><h2>Un archivo de videos que se puede recorrer</h2><div><p>Los videos ya existían en las redes de Loro Negro. Queríamos que alguien que está mirando una vivienda pudiera ver el taller o un montaje sin perder el recorrido que había empezado en la web.</p></div></section><section id="experiencia"><div><span class="tag">Demo interactiva · CAJA Studio</span><h2>Probá el reproductor</h2><p>Adaptamos el visor que diseñamos para Loro Negro. Elegí una de estas tres animaciones de CAJA para probar cómo se pasa de un video al siguiente.</p><div data-ir-thumbnails></div></div>      <div id="ln-inline-reels" aria-label="Demo de CAJA Studio">
+        <div class="ln-ir-main">
+          <div class="ln-ir-stage" data-ir-stage>
+            <button class="ln-ir-cover" type="button" aria-label="Reproducir: Identidad en movimiento">
+              <img src="cover-0.png" alt="" width="864" height="1536" loading="lazy">
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg> Reproducir</span>
+            </button>
+            <video playsinline preload="none" hidden></video>
+            <div class="ln-ir-bar" aria-label="Controles del video" hidden>
+              <button type="button" data-ir-toggle aria-label="Reproducir"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
+              <input type="range" aria-label="Posición del video" min="0" max="100" step="0.1" value="0" disabled>
+              <button type="button" data-ir-mute aria-label="Silenciar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5h4L12 4v16l-5-4.5H3z" fill="currentColor" stroke="none"/><path data-ir-sound-mark d="M15.5 8.5a5 5 0 0 1 0 7M18 5.5a9 9 0 0 1 0 13"/></svg></button>
+              <button type="button" data-ir-full aria-label="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m-5 11h5v-5m-11 5H4v-5"/></svg></button>
+            </div>
+            <div class="ln-ir-error" hidden><p role="status">El video no se pudo cargar</p><button type="button" data-ir-retry>Volver a intentar</button></div>
+          </div>
+          <div class="ln-ir-controls" aria-label="Navegación de Reels">
+            <button type="button" data-ir-prev aria-label="Reel anterior">‹</button>
+            <button type="button" data-ir-next aria-label="Siguiente Reel">›</button>
+            <span data-ir-count aria-live="polite">1 / 3</span>
+            <button type="button" data-ir-share aria-label="Compartir Reel" title="Compartir Reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2m0 0L8 6m4-4 4 4M12 2v12M6 9H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1"/></svg></button>          </div>
+        </div>          <p class="ln-ir-featured-title" data-ir-featured-title>Identidad en movimiento</p>        <p class="ln-ir-share-status" data-ir-share-status role="status"></p>
+      </div></section><script>(()=>{const viewer = document.getElementById('ln-inline-reels');
+if (!viewer) return;
+const reels = [{title:'Identidad en movimiento',cover:0,endAt:4},{title:'Diseño de interfaces',cover:1,endAt:4},{title:'Contenido para redes',cover:2,endAt:4}];
+const stage = viewer.querySelector('[data-ir-stage]');
+const cover = stage.querySelector('.ln-ir-cover');
+const image = cover.querySelector('img');
+const video = stage.querySelector('video');
+const bar = stage.querySelector('.ln-ir-bar');
+const error = stage.querySelector('.ln-ir-error');
+const retry = stage.querySelector('[data-ir-retry]');
+const toggle = stage.querySelector('[data-ir-toggle]');
+const mute = stage.querySelector('[data-ir-mute]');
+const full = stage.querySelector('[data-ir-full]');
+const progress = bar.querySelector('input');
+const prev = viewer.querySelector('[data-ir-prev]');
+const next = viewer.querySelector('[data-ir-next]');
+const counter = viewer.querySelector('[data-ir-count]');
+const link = viewer.querySelector('[data-ir-link]');
+const featuredTitle = viewer.querySelector('[data-ir-featured-title]');
+const share = viewer.querySelector('[data-ir-share]');
+const shareStatus = viewer.querySelector('[data-ir-share-status]');
+let index = 0;
+let endTimer;
+let advancing = false;
+
+function endTime() {
+  return Math.min(video.duration, reels[index].endAt);
+}
+
+function advanceFromPlayback() {
+  if (advancing || video.hidden) return;
+  advancing = true;
+  const preserveFocus = stage.contains(document.activeElement);
+  showCover(index + 1, false);
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)startVideo(preserveFocus);
+}
+
+function checkPlaybackEnd() {
+  clearTimeout(endTimer);
+  if (advancing || video.hidden || video.seeking) return;
+  const end = endTime();
+  if (!Number.isFinite(end)) return;
+  const remaining = end - video.currentTime;
+  if (remaining <= 0.025) advanceFromPlayback();
+  else if (!video.paused && video.playbackRate > 0) {
+    endTimer = setTimeout(checkPlaybackEnd, Math.max(20, 1000 * remaining / video.playbackRate));
+  }
+}
+
+function updateControls() {
+  const playing = !video.paused && !video.ended;
+  const silent = video.muted || video.volume === 0;
+  toggle.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
+  toggle.querySelector('path').setAttribute('d', playing ? 'M9 5v14m6-14v14' : 'm8 5 12 7-12 7z');
+  mute.setAttribute('aria-label', silent ? 'Activar sonido' : 'Silenciar');
+  mute.querySelector('[data-ir-sound-mark]').setAttribute('d', silent ? 'm15.5 8.5 6 7m0-7-6 7' : 'M15.5 8.5a5 5 0 0 1 0 7M18 5.5a9 9 0 0 1 0 13');
+}
+
+function showCover(i, restoreFocus = stage.contains(document.activeElement)) {
+  clearTimeout(endTimer);
+  index = (i + reels.length) % reels.length;
+  const reel = reels[index];
+  video.pause();
+  if (video.hasAttribute('src')) {
+    video.removeAttribute('src');
+    video.load();
+  }
+  video.hidden = bar.hidden = error.hidden = true;
+  cover.hidden = false;
+  progress.disabled = true;
+  progress.value = 0;
+  image.src = 'cover-' + reel.cover + '.png';
+  cover.setAttribute('aria-label', 'Reproducir: ' + reel.title);
+  video.setAttribute('aria-label', reel.title);
+  counter.textContent = (index + 1) + ' / ' + reels.length;
+
+  featuredTitle.textContent = reel.title;
+  shareStatus.textContent = '';
+  Array.from(thumbnails.children).forEach((tile, j) => {
+    if (j === index) tile.setAttribute('aria-current', 'true');
+    else tile.removeAttribute('aria-current');
+  });
+  if (restoreFocus) cover.focus({preventScroll:true});
+}
+
+function startVideo(focus = true, autoplay = false) {
+  advancing = false;
+  const reel = reels[index];
+  cover.hidden = error.hidden = true;
+  video.hidden = bar.hidden = false;
+  video.poster = image.src;
+  const source = './reel-' + reel.cover + '.mp4';
+  video.src = source;
+  if (autoplay) video.muted = true;
+  video.play().catch(() => {
+    if (autoplay && video.getAttribute('src') === source && error.hidden) {
+      video.muted = false;
+      showCover(index);
+    }
+  });
+  if (focus) toggle.focus({preventScroll:true});
+}
+
+function togglePlayback() {
+  if (video.paused || video.ended) video.play().catch(() => {});
+  else video.pause();
+}
+
+cover.addEventListener('click', () => startVideo());
+retry.addEventListener('click', () => startVideo());
+toggle.addEventListener('click', togglePlayback);
+video.addEventListener('click', togglePlayback);
+mute.addEventListener('click', () => {
+  if (video.volume === 0) video.volume = 1;
+  video.muted = !video.muted;
+});
+full.hidden = !(document.fullscreenEnabled && stage.requestFullscreen) && !video.webkitEnterFullscreen;
+full.addEventListener('click', () => {
+  if (document.fullscreenElement === stage) document.exitFullscreen().catch(() => {});
+  else if (document.fullscreenEnabled && stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
+  else if (video.webkitEnterFullscreen && video.readyState > 0) video.webkitEnterFullscreen();
+});
+document.addEventListener('fullscreenchange', () => {
+  full.setAttribute('aria-label', document.fullscreenElement === stage ? 'Salir de pantalla completa' : 'Pantalla completa');
+});
+['play','pause','ended','volumechange'].forEach(event => video.addEventListener(event, updateControls));
+['loadedmetadata','durationchange','timeupdate','seeked'].forEach(event => video.addEventListener(event, () => {
+  const end = endTime();
+  progress.disabled = !Number.isFinite(end) || end <= 0;
+  if (!progress.disabled) progress.value = Math.min(100, 100 * video.currentTime / end);
+}));
+['playing','timeupdate','seeked','ratechange'].forEach(event => video.addEventListener(event, checkPlaybackEnd));
+['pause','waiting','seeking','emptied'].forEach(event => video.addEventListener(event, () => clearTimeout(endTimer)));
+video.addEventListener('ended', () => {
+  if (video.ended) advanceFromPlayback();
+});
+progress.addEventListener('input', () => {
+  if (!progress.disabled) video.currentTime = Number(progress.value) * endTime() / 100;
+});
+video.addEventListener('error', () => {
+  if (!video.hasAttribute('src')) return;
+  video.hidden = bar.hidden = true;
+  error.hidden = false;
+  retry.focus({preventScroll:true});
+});
+prev.addEventListener('click', () => showCover(index - 1));
+next.addEventListener('click', () => showCover(index + 1));
+viewer.addEventListener('keydown', event => {
+  if (event.target === progress || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+  event.preventDefault();
+  showCover(index + (event.key === 'ArrowDown' ? 1 : -1));
+});
+const thumbnails = document.querySelector('[data-ir-thumbnails]');
+reels.forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<img src="cover-'+i+'.png" alt="'+item.title+'">';b.onclick=()=>{showCover(i,false);startVideo(false)};thumbnails.append(b)});
+share.onclick=async()=>{const url=location.href.split('#')[0]+'#experiencia-'+index;try{if(navigator.share)await navigator.share({url});else{await navigator.clipboard.writeText(url);shareStatus.textContent='Enlace copiado'}}catch(e){if(e.name!=='AbortError')shareStatus.textContent=url}};
+const deep=location.hash.match(/^#experiencia-([012])$/);
+showCover(deep?Number(deep[1]):0,false);
+if(deep)viewer.scrollIntoView();
+new IntersectionObserver(es=>{if(!es[0].isIntersecting)video.pause()}).observe(viewer);
+})();</script><div class="demo"><p class="tag">El recorrido del reproductor</p><h2>Elegir, mirar y seguir explorando</h2><p>La portada anticipa el tema. Al tocarla, el video se reproduce en el mismo lugar. Al terminar, se puede pasar al siguiente sin volver a la galería.</p></div><section class="study"><h2>21 videos, 21 portadas</h2><div><p>Revisamos el material, asociamos cada portada con su video y publicamos una primera selección de 21 pares. Organizamos en el repositorio los archivos, los títulos y el orden de reproducción para poder sumar piezas sin rehacer la sección.</p></div></section><section class="study"><h2>Cómo se navega</h2><div><p>Diseñamos una entrada con tres portadas y un visor vertical con miniaturas. En la web original, el primer video comienza sin sonido al entrar en pantalla. Las flechas permiten cambiar de reel y al final de la serie se vuelve al primero.</p><p>Sumamos controles de sonido, avance y pantalla completa. También se puede compartir el reel o iniciar una consulta por WhatsApp desde el visor.</p></div></section><div class="outlinks"><a href="index.html#proyectos">Todos los proyectos</a></div><nav class="folio" aria-label="Más casos de CAJA"><a href="celeste.html">Celeste Álvarez Accesorios</a><a href="loro.html">Loro Negro</a><a href="nodo.html">NODO</a><a href="publicidad.html">Publicidad y tráfico</a><a href="gestion.html">Gestión de proyectos</a></nav></div></main><footer class="blue" id="contacto"><div class="wrap" style="padding-top:clamp(60px,8vw,140px)"><p class="tag">Contacto / CAJA Studio</p><h2>¿Qué tenés en mente?</h2><div class="phone"><a class="book" target="_blank" rel="noopener" href="https://wa.me/5491153770773?text=Hola%20CAJA%2C%20quiero%20agendar%20una%20cita."><svg aria-hidden="true" width="22" height="22" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Agendar una cita</a><a href="tel:+5491153770773">Llamar</a></div><a class="email" href="mailto:somoscajastudio@gmail.com">somoscajastudio@gmail.com</a><div class="bottom"><a aria-label="Instagram de Nazareno Arce" href="https://www.instagram.com/nazarenoarg/" target="_blank" rel="noopener"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:8px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>Nazareno Arce</a><span class="tag">Cosquín, Córdoba · Argentina</span><a href="#inicio">Volver arriba</a></div></div></footer>
 </body></html>
