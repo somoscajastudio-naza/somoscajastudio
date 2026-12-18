@@ -50,7 +50,7 @@ summary:focus-visible{outline:3px solid #cf8840;outline-offset:3px}
 #ln-inline-reels{width:100%;max-width:390px}#ln-inline-reels button{cursor:pointer}#ln-inline-reels .ln-ir-controls button{color:white;font-size:28px;line-height:1}#ln-inline-reels .ln-ir-featured-title{margin:12px 0}
 [data-ir-thumbnails]{display:flex;gap:10px;margin-top:24px}[data-ir-thumbnails] button{border:2px solid transparent;padding:2px;background:none;border-radius:13px;cursor:pointer}[data-ir-thumbnails] button[aria-current]{border-color:#efd1b5}[data-ir-thumbnails] img{display:block;width:clamp(45px,6vw,88px);border-radius:10px}
 @media(max-width:740px){#experiencia{grid-template-columns:1fr}#ln-inline-reels .ln-ir-main{gap:6px;grid-template-columns:minmax(0,1fr) 46px}}
-</style><link rel="stylesheet" href="cajas.css?v=mobile2"><script defer src="luces.js"></script><style>#portada-reels{display:block;max-width:860px;margin:52px auto}</style></head>
+</style><link rel="stylesheet" href="cajas.css?v=mobile3"><script defer src="luces.js"></script><style>#portada-reels{display:block;max-width:860px;margin:52px auto}</style></head>
 <body id="inicio"><main><div class="blue"><div class="wrap"><header><a class="word" href="index.html#inicio">CAJA Studio</a><details class="menu"><summary aria-label="Menú principal"><i></i></summary><nav aria-label="Principal"><a href="index.html#proyectos">Proyectos</a><a href="index.html#estudio">Servicios</a><a href="index.html#contacto">Contacto</a></nav></details></header><script>
 const menu=document.querySelector('.menu');
 document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false});
@@ -247,8 +247,8 @@ function state(show){
  foot.querySelector('.wrap').inert=!show;
 }
 function init(){foot.classList.add('ready');state(false)}
-open.onclick=()=>{state(true);foot.querySelector('.book').focus({preventScroll:true})};
-close.onclick=()=>{state(false);open.focus({preventScroll:true})};
+open.onclick=e=>{state(true);if(e.detail===0)setTimeout(()=>{if(foot.classList.contains('unpacked'))foot.querySelector('.book').focus({preventScroll:true})},600)};
+close.onclick=e=>{state(false);if(e.detail===0)open.focus({preventScroll:true})};
 init();
 })();
 </script>

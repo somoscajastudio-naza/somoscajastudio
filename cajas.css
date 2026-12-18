@@ -39,12 +39,11 @@
 .mini:not(.pile) b{position:absolute;inset:0 39% 73%;background:#efd3a5}
 .mini:not(.pile) b:after{content:"";position:absolute;top:170%;left:-35%;height:85%;width:45%;background:#172439;border-radius:80%;box-shadow:.29em 0 #172439;font-size:32px}
 .service summary:hover .mini{transform:translateY(-3px)}
-@media(prefers-reduced-motion:no-preference){
-.service[open] .mini{animation:dropIcon .65s ease-in both}
-@keyframes dropIcon{0%{transform:translateY(0)}28%{transform:translateY(-6px) rotate(-12deg)}100%{transform:translateY(150px) rotate(74deg);opacity:0}}
+/* Efectos iniciados al tocar o hacer clic, sin animación automática al cargar. */
+.service[open] .mini{animation:dropIcon .72s ease-in both;will-change:transform,opacity}
+@keyframes dropIcon{0%{transform:translate3d(0,0,0) rotate(0);opacity:1}22%{transform:translate3d(0,-6px,0) rotate(-12deg)}72%{opacity:1}100%{transform:translate3d(10px,150px,0) rotate(74deg);opacity:0}}
 .service[open] summary>span:not(.mini){animation:slideTitle .35s .42s both}
 @keyframes slideTitle{to{transform:translateX(-48px)}}
-}
 .gift{border:none;padding:0;margin:0 0 38px;background:#fff;border-radius:26px;overflow:hidden}
 .gift summary{display:flex;gap:28px;align-items:center;padding:32px;cursor:pointer;font-size:clamp(24px,4vw,54px);letter-spacing:-.05em;line-height:1.05}
 .gift .mini{width:clamp(72px,13vw,150px);height:clamp(66px,12vw,138px);margin:12px 0}
@@ -56,13 +55,7 @@
 .shots figcaption{padding-top:20px;font-size:16px}.shots strong{display:block;font-size:21px;letter-spacing:-.04em;margin-bottom:6px}
 .real{display:grid;grid-template-columns:1.8fr 1fr;align-items:center;gap:6%;margin:30px 0 60px}.real h2{font-size:clamp(30px,4vw,67px);margin-bottom:16px}.real a{display:block;margin-top:25px}.real a span{display:block;text-decoration:underline;margin-top:18px}
 @media(max-width:740px){.gift summary{padding:26px 14px;gap:14px}.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px}.shots figure{flex:0 0 84%;scroll-snap-align:center}.real{grid-template-columns:1fr;gap:24px}.real>img{width:74%;margin:auto}.ready .pile{--u:min(27vw,122px)}.service summary{gap:15px}.service .mini{width:42px;height:42px}}
-@media(prefers-reduced-motion:reduce){
-.unpacked .pile{visibility:hidden}
-.unpacked .pile :is(div,.carton),.unpacked .wrap{animation:none}
-.service[open] .mini{animation:dropIconQuiet .18s ease-out both}
-.service[open] summary>span:not(.mini){transform:translateX(-48px)}
-@keyframes dropIconQuiet{to{opacity:0}}
-}
+/* La caída es una respuesta a una acción deliberada; no se ocultan las cajas al tocar. */
 .waiting .reveal:before{content:"¿Qué tenés en mente?";position:absolute;top:7%;font:bold clamp(25px,4vw,58px)/1 Arial;letter-spacing:-.055em}
 .ready .pile{--u:clamp(75px,min(24vw,14vh),128px)}
 .gift .mini:not(.pile) b:after{box-shadow:clamp(9px,1.6vw,19px) 0 #172439}
@@ -97,7 +90,7 @@
 @media(max-width:740px){#contacto.waiting{min-height:calc(215px + min(73vw,393px))}.ready .pile{--u:min(26vw,136px)}}
 @media(min-width:741px){#contacto.waiting{min-height:calc(250px + min(38vw,477px))}.ready .pile{--u:min(13vw,168px)}}
 .unpacked .pile :is(div,.carton){animation-name:fallOut}
-@keyframes fallOut{0%{transform:rotate(var(--rest))}22%{transform:translate(calc(var(--x)*.09),-8%) rotate(calc(var(--r)*.11))}100%{transform:translate(var(--x),calc(320px + var(--row)*var(--u))) rotate(var(--r));opacity:0}}
+@keyframes fallOut{0%{transform:translate3d(0,0,0) rotate(var(--rest));opacity:1}22%{transform:translate3d(calc(var(--x)*.09),-8%,0) rotate(calc(var(--r)*.11));opacity:1}70%{opacity:1}100%{transform:translate3d(var(--x),calc(320px + var(--row)*var(--u)),0) rotate(var(--r));opacity:0}}
 .face:not(.lid):before{content:"";position:absolute;inset:0 40% 88%;background:linear-gradient(90deg,#ffdc9d80 48%,#865c3977 50%,#ffdc9d80 52%)}
 .face:not(.lid):after{content:"";position:absolute;right:9%;top:10%;width:16%;height:12%;background:repeating-linear-gradient(90deg,#273346 0 1px,#f3e8d4 1px 3px,#273346 3px 5px,#f3e8d4 5px 7px);border:1.2cqw solid #f3e8d4;box-shadow:0 1px 3px #57362070}
 .mini:not(.pile) i{box-shadow:inset 1px 1px 1px #ffe6b5aa,inset -2px -2px 3px #582b1655}
@@ -135,6 +128,20 @@
   .service[open] summary>span:not(.mini){animation-name:slideTitleMobile}
   @keyframes slideTitleMobile{to{transform:translateX(-44px)}}
 }
-@media(max-width:740px) and (prefers-reduced-motion:reduce){
-  .service[open] summary>span:not(.mini){transform:translateX(-44px)}
+/* WebKit: contacto y servicios mantienen visibles las cajas hasta terminar la caída. */
+#contacto.ready .pile{visibility:visible}
+#contacto.unpacked .pile>:is(div,.carton){will-change:transform,opacity}
+.service[open] .mini.pile{z-index:2;animation-name:dropIcon}
+.parcel .box{-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+.parcel .face{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.parcel .face.lid,.opened .parcel .face{-webkit-backface-visibility:visible;backface-visibility:visible}
+.parcel.is-dragging .box{transition:none!important}
+.parcel.is-settling .box{transition:transform .74s cubic-bezier(.22,.68,.24,1)!important}
+@media(pointer:coarse),(max-width:740px){
+  .object .parcel,.object .parcel .box,.object .parcel .face{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .parcel.is-settling .box{transition:transform .48s cubic-bezier(.22,.68,.24,1)!important}
+}
+@media(max-width:740px){
+  #contacto.unpacked .pile>:is(div,.carton){animation-duration:.9s}
+  .service[open] .mini{animation-duration:.8s}
 }

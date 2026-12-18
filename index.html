@@ -21,12 +21,12 @@
 .parcel:focus-visible{outline:3px solid #efd1b5;border-radius:20px}
 .parcel:before{content:"";position:absolute;inset:73% 9% 9%;background:radial-gradient(ellipse,#10182880,transparent 70%)}
 .box{position:relative;width:51%;height:51%;bottom:5%;transform-style:preserve-3d;transform:perspective(190cqw) rotateX(-19deg) rotateY(var(--turn,-29deg));transition:transform .85s cubic-bezier(.22,.68,.24,1)}
-.face{position:absolute;inset:-.1%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:10%;color:#192336;background:#c39870 url(brand.webp) 36% 43%/340% 340%;box-shadow:inset 0 0 0 1px #67432540;transform:rotateY(var(--a,0deg)) translateZ(25.5cqw);backface-visibility:hidden;font:900 8cqw/.84 Arial;letter-spacing:-.074em;text-align:left}
+.face{position:absolute;inset:-.1%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:10%;color:#192336;background:#c39870 url(brand.webp) 36% 43%/340% 340%;box-shadow:inset 0 0 0 1px #67432540;transform:rotateY(var(--a,0deg)) translateZ(var(--cube-half,25.5cqw));backface-visibility:hidden;font:900 8cqw/.84 Arial;letter-spacing:-.074em;text-align:left}
 .face small{font:700 1.8cqw/1.4 monospace;letter-spacing:.1em;margin-top:6%}
 .face:nth-child(2){--a:90deg;filter:brightness(.81)}
 .face:nth-child(3){--a:180deg}
 .face:nth-child(4){--a:270deg;filter:brightness(.88)}
-.face:last-child{transform:rotateX(90deg) translateZ(25.5cqw);filter:brightness(1.14)}
+.face:last-child{transform:rotateX(90deg) translateZ(var(--cube-half,25.5cqw));filter:brightness(1.14)}
 .face:last-child:after{content:"";position:absolute;inset:0 40%;background:linear-gradient(90deg,#edcb9380 48%,#61472d99 50%,#edcb9380 52%);border-inline:1px solid #fff3}
 .turn{position:absolute;bottom:-5px;font:14px Arial;border:1px solid #ffffff70;border-radius:30px;padding:10px 18px}
 .parcel:hover .turn{background:#fff;color:#23334e}
@@ -72,9 +72,9 @@
 .face{border:0;appearance:none}
 .face:hover{text-decoration:none;color:black;box-shadow:inset 0 0 0 3px #fff9}
 .face:focus-visible,.tools button:focus-visible{outline:3px solid white;outline-offset:3px}
-.face.base{transform:rotateX(-90deg) translateZ(25.5cqw)}
-.face.lid{font:700 2.9cqw monospace;letter-spacing:.06em;transform-origin:50% 0;transform:translate3d(0,0,-25.5cqw) rotateX(90deg);transition:transform .6s;backface-visibility:visible}
-.opened .face.lid{transform:translate3d(0,0,-25.5cqw) rotateX(154deg);color:transparent}
+.face.base{transform:rotateX(-90deg) translateZ(var(--cube-half,25.5cqw))}
+.face.lid{font:700 2.9cqw monospace;letter-spacing:.06em;transform-origin:50% 0;transform:translate3d(0,0,var(--cube-back,-25.5cqw)) rotateX(90deg);transition:transform .6s;backface-visibility:visible}
+.opened .face.lid{transform:translate3d(0,0,var(--cube-back,-25.5cqw)) rotateX(154deg);color:transparent}
 .opened .face:not(.lid){backface-visibility:visible}
 .opened .face:nth-child(3),.opened .face:nth-child(2),.opened .base{color:transparent;filter:brightness(.55);pointer-events:none}
 .tools{margin:0;justify-content:center;gap:10px}
@@ -107,14 +107,14 @@ summary:focus-visible{outline:3px solid #cf8840;outline-offset:3px}
 .service>div{padding:0 30px 28px 90px;max-width:74ch}.service a{display:inline-block;background:#41506b;color:white;padding:12px 18px;border-radius:30px;margin-top:18px;font-size:15px}
 @media(max-width:740px){.service summary{padding:16px 14px;gap:10px}.service svg{width:36px}.service>div{padding:0 20px 22px}.project .tag{margin-top:15px}}
 @media(prefers-reduced-motion:reduce){.project:hover .cover svg{transform:none}}
-</style><style>.menu summary:after{display:none}.parcel{transition:transform .55s}.opened .parcel{transform:translateY(12%) scale(.7)}.opened .tools{position:relative}.opened .face:nth-child(2){color:#192336;filter:brightness(.81);pointer-events:auto}.opened .face:nth-child(4){color:transparent;filter:brightness(.6);pointer-events:none}.opened .face.lid{transform:translate3d(0,0,-25.5cqw) rotateX(147deg)}</style><style>
+</style><style>.menu summary:after{display:none}.parcel{transition:transform .55s}.opened .parcel{transform:translateY(12%) scale(.7)}.opened .tools{position:relative}.opened .face:nth-child(2){color:#192336;filter:brightness(.81);pointer-events:auto}.opened .face:nth-child(4){color:transparent;filter:brightness(.6);pointer-events:none}.opened .face.lid{transform:translate3d(0,0,var(--cube-back,-25.5cqw)) rotateX(147deg)}</style><style>
 .parcel:focus-visible{outline:2px dashed #fff;outline-offset:2px;border-radius:25px}
 .face.selected:not(.lid) small{border-bottom:2px solid;padding-bottom:3px}
 .face.lid:before{content:"";width:6%;height:16%;background:#23334e;box-shadow:5cqw 0 #23334e;border-radius:80%;position:absolute;left:13%;top:41%}
 .opened .lid:before{display:none}
 #about button{float:right;width:44px;height:44px;background:transparent;color:inherit;font-size:28px;border:0;cursor:pointer}
 .project:target .photo{outline:4px solid #41506b;outline-offset:4px}
-</style><style>#estudio{background:white}.service{background:#f2f4f7}.service:hover,.service[open]{background:#eef1f6}.service[open] .flap{fill:#dfb992}#proyectos{padding-bottom:8px}#estudio .section{padding-block:clamp(42px,5vw,80px)}.project{scroll-margin-top:25px}</style><link rel="stylesheet" href="cajas.css?v=mobile2"><script defer src="luces.js"></script></head>
+</style><style>#estudio{background:white}.service{background:#f2f4f7}.service:hover,.service[open]{background:#eef1f6}.service[open] .flap{fill:#dfb992}#proyectos{padding-bottom:8px}#estudio .section{padding-block:clamp(42px,5vw,80px)}.project{scroll-margin-top:25px}</style><link rel="stylesheet" href="cajas.css?v=mobile3"><script defer src="luces.js"></script></head>
 <body id="inicio"><main>
 <div class="blue"><div class="wrap">
 <header><a class="word" href="#inicio">CAJA Studio</a><details class="menu"><summary aria-label="Menú principal"><i></i></summary><nav aria-label="Principal"><a href="#proyectos">Proyectos</a><a href="#estudio">Servicios</a><a href="#contacto">Contacto</a></nav></details></header><script>
@@ -135,9 +135,17 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.ope
 <div id="about" hidden><button type="button" aria-label="Cerrar presentación" onclick="toggle(false)">×</button><h2>Somos CAJA</h2><p>Desde Cosquín, trabajamos con marcas para darles una identidad, una voz en redes y un lugar propio en la web. Cada proyecto empieza con una charla.</p><a href="#estudio">Conocé nuestros servicios</a></div></div>
 <script>
 const obj=document.querySelector('.object'),box=obj.querySelector('.box'),stage=obj.querySelector('.parcel'),lid=obj.querySelector('.lid'),aboutUs=obj.querySelector('#about'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let x=-19,y=-29,start,drag=false;
+let x=-19,y=-29,start,drag=false,view=570;
+function measure(){
+ const w=stage.clientWidth||300;
+ const half=w*.255;
+ view=w*1.9;
+ box.style.setProperty('--cube-half',half+'px');
+ box.style.setProperty('--cube-back',-half+'px');
+ draw();
+}
 function draw(){
- box.style.transform='perspective(190cqw) rotateX('+x+'deg) rotateY('+y+'deg)';
+ box.style.transform='perspective('+view+'px) rotateX('+x+'deg) rotateY('+y+'deg)';
  const r=Math.PI/180;
  [...box.children].forEach((f,i)=>{const n=i<4?Math.cos(x*r)*Math.cos((y+i*90)*r):Math.sin(x*r)*(i===4?1:-1);f.tabIndex=n>.24?0:-1;f.classList.toggle("selected",n>.77)});
 }
@@ -146,52 +154,78 @@ function toggle(show){
  aboutUs.hidden=!show;
  lid.setAttribute('aria-expanded',show);
  lid.setAttribute('aria-label',show?'Cerrar la caja':'Abrir la caja');
- if(show){x=-28;y=-20;draw();stage.focus({preventScroll:true});if(!reduced.matches)stage.animate([{translate:'0'},{translate:'0 -16px',offset:.4},{translate:'0'}],{duration:480})}
+ if(show){x=-28;y=-20;draw();stage.focus({preventScroll:true});if(!reduced.matches&&typeof stage.animate==='function')stage.animate([{translate:'0'},{translate:'0 -16px',offset:.4},{translate:'0'}],{duration:480})}
 }
 lid.onclick=()=>toggle(aboutUs.hidden);
 function move(dx,dy){if(!aboutUs.hidden)toggle(false);x=Math.max(-89,Math.min(89,x+dy));y+=dx;draw()}
 
 obj.onkeydown=e=>{if(e.target===stage&&e.key==='Enter'){e.preventDefault();(obj.querySelector('.selected')||lid).click();return}const delta={ArrowLeft:[-90,0],ArrowRight:[90,0],ArrowUp:[0,-70],ArrowDown:[0,70]}[e.key];if(delta){e.preventDefault();move(...delta);stage.focus({preventScroll:true})}if(e.key==='Escape')toggle(false)};
-function begin(cx,cy,id){drag=false;start=[cx,cy,x,y,id]}
+// Mantener touch y pointer separados: Safari puede cancelar PointerEvents
+// al gestionar un TouchEvent, aunque el usuario siga deslizando el dedo.
+let activeTouch=null;
+const useTouch=('ontouchstart' in window)||((navigator.maxTouchPoints||0)>0&&typeof TouchEvent!=='undefined');
+function begin(cx,cy,id){
+ if(start)return;
+ drag=false;stage.classList.remove('is-settling');start=[cx,cy,x,y,id]
+}
 function track(cx,cy,id){
  if(!start||start[4]!==id)return false;
  const dx=cx-start[0],dy=cy-start[1];
- if(!drag&&Math.hypot(dx,dy)<7)return false;
- if(!drag){drag=true;box.style.transition='none';if(!aboutUs.hidden)toggle(false)}
- y=start[3]+dx*.7;x=Math.max(-89,Math.min(89,start[2]-dy*.65));draw();
+ if(!drag&&Math.hypot(dx,dy)<8)return false;
+ if(!drag){drag=true;stage.classList.add('is-dragging');if(!aboutUs.hidden)toggle(false)}
+ y=start[3]+dx*.8;x=Math.max(-86,Math.min(86,start[2]-dy*.7));draw();
  return true
 }
 function finish(cx,cy,id,cancelled=false){
- if(!start||start[4]!==id)return;
- if(drag){
-  box.style.transition='';
+ if(!start||start[4]!==id)return false;
+ const moved=drag;
+ if(moved){
+  stage.classList.remove('is-dragging');stage.classList.add('is-settling');
   if(cancelled){x=start[2];y=start[3]}
   else{
    const dx=cx-start[0],dy=cy-start[1];
-   if(Math.abs(dx)>Math.abs(dy)){y=Math.round((start[3]+19)/90)*90-19+90*Math.sign(dx)*Math.max(1,Math.round(Math.abs(dx)/130));x=-19}
+   if(Math.abs(dx)>Math.abs(dy)){y=Math.round((start[3]+19)/90)*90-19+90*Math.sign(dx)*Math.max(1,Math.round(Math.abs(dx)/120));x=-19}
    else{x=Math.abs(start[2])>55&&Math.sign(start[2])===Math.sign(dy)?-19:-76*Math.sign(dy)}
   }
   draw()
  }
- start=null
+ start=null;
+ return moved
 }
 stage.ondragstart=e=>e.preventDefault();
 if(window.PointerEvent){
- stage.onpointerdown=e=>{if(e.button===0&&e.isPrimary)begin(e.clientX,e.clientY,e.pointerId)};
- stage.onpointermove=e=>{if(track(e.clientX,e.clientY,e.pointerId)&&!stage.hasPointerCapture(e.pointerId)){try{stage.setPointerCapture(e.pointerId)}catch{}}};
- stage.onpointerup=e=>finish(e.clientX,e.clientY,e.pointerId);
- stage.onpointercancel=e=>finish(e.clientX,e.clientY,e.pointerId,true);
- stage.onlostpointercapture=e=>finish(e.clientX,e.clientY,e.pointerId,true);
+ stage.onpointerdown=e=>{if((e.pointerType!=='touch'||!useTouch)&&e.button===0&&e.isPrimary)begin(e.clientX,e.clientY,'p'+e.pointerId)};
+ stage.onpointermove=e=>{if(track(e.clientX,e.clientY,'p'+e.pointerId)&&!stage.hasPointerCapture(e.pointerId)){try{stage.setPointerCapture(e.pointerId)}catch{}}};
+ stage.onpointerup=e=>finish(e.clientX,e.clientY,'p'+e.pointerId);
+ stage.onpointercancel=e=>finish(e.clientX,e.clientY,'p'+e.pointerId,true);
+ stage.onlostpointercapture=e=>finish(e.clientX,e.clientY,'p'+e.pointerId,true);
 }
- else{
- stage.addEventListener('touchstart',e=>{if(e.touches.length===1){const t=e.changedTouches[0];begin(t.clientX,t.clientY,t.identifier)}},{passive:true});
- stage.addEventListener('touchmove',e=>{const t=[...e.changedTouches].find(t=>t.identifier===start?.[4]);if(t)track(t.clientX,t.clientY,t.identifier)},{passive:true});
- for(const type of ['touchend','touchcancel'])stage.addEventListener(type,e=>{const t=[...e.changedTouches].find(t=>t.identifier===start?.[4]);if(t)finish(t.clientX,t.clientY,t.identifier,type==='touchcancel')});
+if(useTouch){
+ stage.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1){
+   if(activeTouch!==null){finish(0,0,'t'+activeTouch,true);activeTouch=null}
+   return
+  }
+  const t=e.changedTouches[0];activeTouch=t.identifier;
+  begin(t.clientX,t.clientY,'t'+t.identifier)
+ },{passive:true});
+ stage.addEventListener('touchmove',e=>{
+  if(e.touches.length!==1||activeTouch===null)return;
+  const t=Array.from(e.changedTouches).find(t=>t.identifier===activeTouch);
+  if(t&&track(t.clientX,t.clientY,'t'+t.identifier)&&e.cancelable)e.preventDefault()
+ },{passive:false});
+ for(const type of ['touchend','touchcancel'])stage.addEventListener(type,e=>{
+  const t=Array.from(e.changedTouches).find(t=>t.identifier===activeTouch);
+  if(!t)return;
+  const moved=finish(t.clientX,t.clientY,'t'+t.identifier,type==='touchcancel');
+  activeTouch=null;
+  if(moved&&e.cancelable)e.preventDefault()
+ },{passive:false});
 }
-// Safari: evitamos que el gesto sobre la caja se convierta en scroll de página.
-stage.addEventListener('touchmove',e=>{if(e.touches.length===1&&e.cancelable)e.preventDefault()},{passive:false});
 stage.addEventListener('click',e=>{if(drag&&(e.detail!==0||e.pointerType)){e.preventDefault();e.stopPropagation();drag=false}},true);
-draw();
+measure();
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(measure).observe(stage);
+else window.addEventListener('resize',measure);
 </script></div></div></div>
 <section id="proyectos" class="section wrap"><div class="line"><h2>Últimos proyectos</h2><span class="tag"></span></div>
 <div class="marks" role="group" aria-label="Marcas y proyectos">
@@ -216,8 +250,8 @@ function state(show){
  foot.querySelector('.wrap').inert=!show;
 }
 function init(){foot.classList.add('ready');state(false)}
-open.onclick=()=>{state(true);foot.querySelector('.book').focus({preventScroll:true})};
-close.onclick=()=>{state(false);open.focus({preventScroll:true})};
+open.onclick=e=>{state(true);if(e.detail===0)setTimeout(()=>{if(foot.classList.contains('unpacked'))foot.querySelector('.book').focus({preventScroll:true})},600)};
+close.onclick=e=>{state(false);if(e.detail===0)open.focus({preventScroll:true})};
 init();
 })();
 </script>
