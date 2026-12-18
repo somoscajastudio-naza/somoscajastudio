@@ -114,7 +114,7 @@ summary:focus-visible{outline:3px solid #cf8840;outline-offset:3px}
 .opened .lid:before{display:none}
 #about button{float:right;width:44px;height:44px;background:transparent;color:inherit;font-size:28px;border:0;cursor:pointer}
 .project:target .photo{outline:4px solid #41506b;outline-offset:4px}
-</style><style>#estudio{background:white}.service{background:#f2f4f7}.service:hover,.service[open]{background:#eef1f6}.service[open] .flap{fill:#dfb992}#proyectos{padding-bottom:8px}#estudio .section{padding-block:clamp(42px,5vw,80px)}.project{scroll-margin-top:25px}</style><link rel="stylesheet" href="cajas.css?v=luces1"><script defer src="luces.js"></script></head>
+</style><style>#estudio{background:white}.service{background:#f2f4f7}.service:hover,.service[open]{background:#eef1f6}.service[open] .flap{fill:#dfb992}#proyectos{padding-bottom:8px}#estudio .section{padding-block:clamp(42px,5vw,80px)}.project{scroll-margin-top:25px}</style><link rel="stylesheet" href="cajas.css?v=mobile2"><script defer src="luces.js"></script></head>
 <body id="inicio"><main>
 <div class="blue"><div class="wrap">
 <header><a class="word" href="#inicio">CAJA Studio</a><details class="menu"><summary aria-label="Menú principal"><i></i></summary><nav aria-label="Principal"><a href="#proyectos">Proyectos</a><a href="#estudio">Servicios</a><a href="#contacto">Contacto</a></nav></details></header><script>
@@ -131,7 +131,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.ope
 <a class="face base" href="#estudio">CAJA<small>SERVICIOS</small></a>
 <button type="button" class="face lid" aria-label="Abrir la caja" aria-controls="about" aria-expanded="false"></button>
 </div></div>
-
+<p class="touch-hint">Deslizá la caja para girarla.</p>
 <div id="about" hidden><button type="button" aria-label="Cerrar presentación" onclick="toggle(false)">×</button><h2>Somos CAJA</h2><p>Desde Cosquín, trabajamos con marcas para darles una identidad, una voz en redes y un lugar propio en la web. Cada proyecto empieza con una charla.</p><a href="#estudio">Conocé nuestros servicios</a></div></div>
 <script>
 const obj=document.querySelector('.object'),box=obj.querySelector('.box'),stage=obj.querySelector('.parcel'),lid=obj.querySelector('.lid'),aboutUs=obj.querySelector('#about'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -152,26 +152,45 @@ lid.onclick=()=>toggle(aboutUs.hidden);
 function move(dx,dy){if(!aboutUs.hidden)toggle(false);x=Math.max(-89,Math.min(89,x+dy));y+=dx;draw()}
 
 obj.onkeydown=e=>{if(e.target===stage&&e.key==='Enter'){e.preventDefault();(obj.querySelector('.selected')||lid).click();return}const delta={ArrowLeft:[-90,0],ArrowRight:[90,0],ArrowUp:[0,-70],ArrowDown:[0,70]}[e.key];if(delta){e.preventDefault();move(...delta);stage.focus({preventScroll:true})}if(e.key==='Escape')toggle(false)};
-stage.onpointerdown=e=>{if(e.button!==0||!e.isPrimary)return;drag=false;start=[e.clientX,e.clientY,x,y,e.pointerId]};
-stage.ondragstart=e=>e.preventDefault();
-stage.onpointermove=e=>{
- if(!start||start[4]!==e.pointerId)return;
- const dx=e.clientX-start[0],dy=e.clientY-start[1];
- if(!drag&&Math.hypot(dx,dy)<7)return;
- drag=true;stage.setPointerCapture(e.pointerId);box.style.transition='none';
- if(!aboutUs.hidden)toggle(false);
- if(!reduced.matches){y=start[3]+dx*.7;x=Math.max(-89,Math.min(89,start[2]-dy*.65));draw()}
-};
-stage.onpointerup=stage.onpointercancel=e=>{
- if(!start)return;
- if(drag){box.style.transition='';if(reduced.matches){const dx=e.clientX-start[0],dy=e.clientY-start[1];move(Math.abs(dx)>Math.abs(dy)?Math.sign(dx)*90:0,Math.abs(dy)>=Math.abs(dx)?-Math.sign(dy)*70:0)}
- else{const dx=e.clientX-start[0],dy=e.clientY-start[1];
- if(Math.abs(dx)>Math.abs(dy)){y=Math.round((start[3]+19)/90)*90-19+90*Math.sign(dx)*Math.max(1,Math.round(Math.abs(dx)/130));x=-19}
- else{x=Math.abs(start[2])>55&&Math.sign(start[2])===Math.sign(dy)?-19:-76*Math.sign(dy)}
- draw()}}
+function begin(cx,cy,id){drag=false;start=[cx,cy,x,y,id]}
+function track(cx,cy,id){
+ if(!start||start[4]!==id)return false;
+ const dx=cx-start[0],dy=cy-start[1];
+ if(!drag&&Math.hypot(dx,dy)<7)return false;
+ if(!drag){drag=true;box.style.transition='none';if(!aboutUs.hidden)toggle(false)}
+ y=start[3]+dx*.7;x=Math.max(-89,Math.min(89,start[2]-dy*.65));draw();
+ return true
+}
+function finish(cx,cy,id,cancelled=false){
+ if(!start||start[4]!==id)return;
+ if(drag){
+  box.style.transition='';
+  if(cancelled){x=start[2];y=start[3]}
+  else{
+   const dx=cx-start[0],dy=cy-start[1];
+   if(Math.abs(dx)>Math.abs(dy)){y=Math.round((start[3]+19)/90)*90-19+90*Math.sign(dx)*Math.max(1,Math.round(Math.abs(dx)/130));x=-19}
+   else{x=Math.abs(start[2])>55&&Math.sign(start[2])===Math.sign(dy)?-19:-76*Math.sign(dy)}
+  }
+  draw()
+ }
  start=null
-};
-stage.addEventListener('click',e=>{if(drag&&e.detail){e.preventDefault();e.stopPropagation();drag=false}},true);
+}
+stage.ondragstart=e=>e.preventDefault();
+if(window.PointerEvent){
+ stage.onpointerdown=e=>{if(e.button===0&&e.isPrimary)begin(e.clientX,e.clientY,e.pointerId)};
+ stage.onpointermove=e=>{if(track(e.clientX,e.clientY,e.pointerId)&&!stage.hasPointerCapture(e.pointerId)){try{stage.setPointerCapture(e.pointerId)}catch{}}};
+ stage.onpointerup=e=>finish(e.clientX,e.clientY,e.pointerId);
+ stage.onpointercancel=e=>finish(e.clientX,e.clientY,e.pointerId,true);
+ stage.onlostpointercapture=e=>finish(e.clientX,e.clientY,e.pointerId,true);
+}
+ else{
+ stage.addEventListener('touchstart',e=>{if(e.touches.length===1){const t=e.changedTouches[0];begin(t.clientX,t.clientY,t.identifier)}},{passive:true});
+ stage.addEventListener('touchmove',e=>{const t=[...e.changedTouches].find(t=>t.identifier===start?.[4]);if(t)track(t.clientX,t.clientY,t.identifier)},{passive:true});
+ for(const type of ['touchend','touchcancel'])stage.addEventListener(type,e=>{const t=[...e.changedTouches].find(t=>t.identifier===start?.[4]);if(t)finish(t.clientX,t.clientY,t.identifier,type==='touchcancel')});
+}
+// Safari: evitamos que el gesto sobre la caja se convierta en scroll de página.
+stage.addEventListener('touchmove',e=>{if(e.touches.length===1&&e.cancelable)e.preventDefault()},{passive:false});
+stage.addEventListener('click',e=>{if(drag&&(e.detail!==0||e.pointerType)){e.preventDefault();e.stopPropagation();drag=false}},true);
 draw();
 </script></div></div></div>
 <section id="proyectos" class="section wrap"><div class="line"><h2>Últimos proyectos</h2><span class="tag"></span></div>
@@ -196,10 +215,10 @@ function state(show){
  open.setAttribute('aria-expanded',show);
  foot.querySelector('.wrap').inert=!show;
 }
-function init(){foot.classList.toggle('ready',!motion.matches);state(motion.matches)}
+function init(){foot.classList.add('ready');state(false)}
 open.onclick=()=>{state(true);foot.querySelector('.book').focus({preventScroll:true})};
 close.onclick=()=>{state(false);open.focus({preventScroll:true})};
-motion.addEventListener('change',init);init();
+init();
 })();
 </script>
 </body></html>
